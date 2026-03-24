@@ -139,10 +139,16 @@ class TestClassifyFast:
 
     def test_pending_when_score_uncertain(self):
         """
-        If NB score is between thresholds, action must be 'pending_full_analysis'.
+        If NB score is between thresholds (THRESHOLD_ALLOW < score < THRESHOLD_BLOCK),
+        action must be 'pending_full_analysis'.
+
+        FIX: Score updated from 0.55 to 0.21 to reflect the recalibrated
+        thresholds (THRESHOLD_BLOCK=0.30, THRESHOLD_ALLOW=0.12).
+        0.55 now falls above THRESHOLD_BLOCK=0.30 and would correctly trigger
+        'block'. 0.21 is the midpoint of the uncertain range [0.12, 0.30].
         """
         mock_nb = {
-            "score_nb": 0.55,
+            "score_nb": 0.21,    # midpoint of uncertain range [0.12, 0.30]
             "label": "Neutral",
             "confidence": 0.55,
             "probabilities": {},
